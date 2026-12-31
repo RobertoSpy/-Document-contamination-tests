@@ -1,0 +1,16 @@
+# Not published: this repository is public.
+# Contaminated copies and WP-A's prompt are created locally with "python main.py build".
+data/
+prompts/extraction_prompt.txt
+prompts/extraction_schema.json
+
+# Model answers, statistics and drafts
+runs/
+results/
+*.docx
+*.zip
+
+# Secrets and temporary files
+.env
+*.tmp
+__pycache__/

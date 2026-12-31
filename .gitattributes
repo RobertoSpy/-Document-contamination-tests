@@ -1,0 +1,4 @@
+* text=auto
+# Hashes depend on the exact bytes.
+data/** -text
+prompts/** -text
