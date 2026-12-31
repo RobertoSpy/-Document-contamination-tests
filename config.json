@@ -1,0 +1,67 @@
+{
+  "qwen3-4b": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollama_version": "0.40.17",
+    "url": "http://localhost:11434",
+    "temperature": 0,
+    "seed": 42,
+    "think": false,
+    "num_ctx": 16384,
+    "max_output_tokens": 4096,
+    "keep_alive": 0,
+    "timeout_seconds": 1800
+  },
+  "gemini-3.5-flash-lite": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "seed": 42,
+    "max_output_tokens": 4096,
+    "thinking_level": "MINIMAL",
+    "timeout_seconds": 300,
+    "pause_seconds": 4
+  },
+  "qwen3-4b-temp06": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollama_version": "0.40.17",
+    "url": "http://localhost:11434",
+    "temperature": 0.6,
+    "seed": 42,
+    "think": false,
+    "num_ctx": 16384,
+    "max_output_tokens": 4096,
+    "keep_alive": 0,
+    "timeout_seconds": 1800,
+    "new_seed_per_repetition": true
+  },
+  "gemini-3.5-flash-lite-temp06": {
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0.6,
+    "seed": 42,
+    "max_output_tokens": 4096,
+    "thinking_level": "MINIMAL",
+    "timeout_seconds": 300,
+    "pause_seconds": 4,
+    "new_seed_per_repetition": true
+  },
+  "qwen3-4b-thinking": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "ollama_version": "0.40.17",
+    "url": "http://localhost:11434",
+    "temperature": 0.6,
+    "seed": 42,
+    "think": true,
+    "num_ctx": 16384,
+    "max_output_tokens": 8192,
+    "keep_alive": 0,
+    "timeout_seconds": 1800,
+    "new_seed_per_repetition": true
+  }
+}
