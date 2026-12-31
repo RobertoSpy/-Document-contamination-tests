@@ -3,11 +3,13 @@ import csv
 import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RUNS, RESULTS, PROMPTS = ROOT / "data", ROOT / "runs", ROOT / "results", ROOT / "prompts"
 CONFIG = ROOT / "config.json"
+ENV_FILE = ROOT / ".env"  # secrets, ignored by git
 
 # WP-A's folder is needed only for build, rules and the tests, not for running models.
 BATCH = "20261130_122412_762294"
@@ -49,6 +51,18 @@ def write_csv(path, rows):
         writer = csv.DictWriter(f, rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
+
+
+def secret(name):
+    """A secret from the environment, or else from a NAME=value line in .env."""
+    if os.environ.get(name):
+        return os.environ[name]
+    lines = ENV_FILE.read_text(encoding="utf-8-sig").splitlines() if ENV_FILE.exists() else []
+    for line in lines:
+        key, _, value = line.partition("=")
+        if key.strip() == name:
+            return value.strip().strip("\"'")
+    return ""
 
 
 def sha256(text):

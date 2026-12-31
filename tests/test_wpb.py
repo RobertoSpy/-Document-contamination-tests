@@ -152,6 +152,16 @@ class GeminiTest(unittest.TestCase):
                           sent["thinkingConfig"]), (0, 42, 4096, 1, dict(thinkingLevel="MINIMAL")))
 
 
+class SecretTest(unittest.TestCase):
+    def test_key_is_read_from_env_file(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", clear=True):
+            env_file = Path(folder) / ".env"
+            with mock.patch.object(files, "ENV_FILE", env_file):
+                self.assertEqual(files.secret("GEMINI_API_KEY"), "")
+                env_file.write_text('# comment\nGEMINI_API_KEY = "abc"\n', encoding="utf-8")
+                self.assertEqual(files.secret("GEMINI_API_KEY"), "abc")
+
+
 class RunnerTest(unittest.TestCase):
     def test_only_errors_are_asked_again(self):
         model = OllamaModel("fake", dict(seed=42))

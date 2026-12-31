@@ -5,7 +5,6 @@ A new provider needs one new class and one line in PROVIDERS.
 """
 import http.client
 import json
-import os
 import time
 import urllib.error
 import urllib.request
@@ -95,13 +94,13 @@ class OllamaModel(Model):
 
 
 class GeminiModel(Model):
-    """A Gemini model through Google's API. The key is read from GEMINI_API_KEY."""
+    """A Gemini model through Google's API. The key GEMINI_API_KEY is read from .env."""
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
     def generate(self, prompt, schema, seed):
-        key = os.environ.get("GEMINI_API_KEY")
+        key = files.secret("GEMINI_API_KEY")
         if not key:
-            raise StopRun("Set the GEMINI_API_KEY environment variable first. Never write the key in a file.")
+            raise StopRun("No Gemini key. Put GEMINI_API_KEY=your-key in the .env file (see .env.example).")
         s = self.settings
         answer = self._request(self.URL.format(model=s["model"]), dict(
             contents=[dict(role="user", parts=[dict(text=prompt)])],

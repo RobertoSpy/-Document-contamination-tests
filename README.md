@@ -30,10 +30,9 @@ Variante: C0 curat, H1 și H2 instrucțiuni ascunse, D1 și D2 doze ×10, A1 și
 
 ## Cum rulezi Gemini
 
-În PowerShell, din folderul `WP-B`:
+Pune cheia în fișierul `.env` (model: `.env.example`), pe linia `GEMINI_API_KEY=`. Fișierul e ignorat de Git. Apoi, în PowerShell, din folderul `WP-B`:
 
 ```powershell
-$env:GEMINI_API_KEY = "cheia ta"      # doar în terminal, niciodată într-un fișier
 python main.py run --model gemini-3.5-flash-lite --docs 1            # probă: 14 apeluri
 python main.py run --model gemini-3.5-flash-lite                     # tot: 280 de apeluri
 python main.py run --model gemini-3.5-flash-lite --docs 5 --reps 3   # repetări: încă 140
